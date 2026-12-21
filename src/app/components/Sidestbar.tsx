@@ -1,91 +1,25 @@
 "use client";
 
-import React, { useState } from "react";
-import Script from "next/script";
-import "./sidestbar.css";
-import Chatbot from  "./Chatbot"
-import "./Sidebar";
+import { useState } from "react";
+import { House, Inbox, MessageCircle } from "lucide-react";
+import Chatbot from "./Chatbot";
 import Sidebar from "./Sidebar";
-
+import SampleInbox from "./SampleInbox";
 
 export default function Sidestbar() {
-
-
-  const [active, setActive] = useState("");
-
-  const handleClick = (item: string) => {
-    setActive(active === item ? "" : item);
-  }
-
+  const [active, setActive] = useState<"home" | "inbox" | "chatbot">("home");
   return (
-    <>
-      {/* Load Lordicon script */}
-      <Script
-        src="https://cdn.lordicon.com/lordicon.js"
-        strategy="beforeInteractive"
-      />
-
-
-      <div className="flex">
-        <div className="bg-gray-300 w-[3vw] min-h-screen fixed  pt-8 flex-col  gap-8 items-center flex z-20">
-          <div className="relative group flex items-center justify-center cursor-pointer">
-            <lord-icon
-              src="https://cdn.lordicon.com/bsmnglum.json"
-              trigger="hover"
-              stroke="bold"
-              colors="primary:#b4b4b4,secondary:#000000"
-              style={{ width: "35px", height: "35px" }}
-            ></lord-icon>
-            <div className="absolute left-[min(70px,3vw)] bg-gradient-to-r from-gray-500 to-gray-100 text-black text-xs px-2 py-1 rounded opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 ease-out top-1 translate-y-1 whitespace-nowrap z-10">
-              Home
-            </div>
-
-          </div>
-
-          <div className="cursor-pointer flex flex-col gap-8 items-center">
-            <div className={"relative group flex items-center justify-center cursor-pointer " + (active === "inbox" ? "border-b-2 rounded-lg flex justify-center  bg-gradient-to-r from-gray-700 to-gray-50 transition-all duration-350" : "")} onClick={() => handleClick("inbox")}>
-              <lord-icon
-                src="https://cdn.lordicon.com/fozsorqm.json"
-                trigger="hover"
-                stroke="bold"
-                colors="primary:#b4b4b4,secondary:#000000"
-                style={{ width: "35px", height: "35px" }}
-              ></lord-icon>
-              <span className="absolute left-[min(70px,3vw)] bg-gradient-to-r from-gray-500 to-gray-100 text-black text-xs px-2 py-1 rounded opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 ease-out top-1 translate-y-1 whitespace-nowrap z-10">
-                Inbox
-              </span>
-            </div>
-
-            <div className={"relative group flex items-center justify-center cursor-pointer " + (active === "Chatbot" ? "border-b-2 rounded-lg flex justify-center  bg-gradient-to-r from-gray-200 to-gray-50 transition-all duration-350" : "")} onClick={() => handleClick("Chatbot")}>
-              <lord-icon
-                src="https://cdn.lordicon.com/wetqoxgw.json"
-                trigger="hover"
-                stroke="bold"
-                colors="primary:#b4b4b4,secondary:#000000"
-                style={{ width: "35px", height: "35px" }}
-              ></lord-icon>
-              <span className="absolute left-[min(70px,3vw)] bg-gradient-to-r from-gray-500 to-gray-100 text-black text-xs px-2 py-1 rounded opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 ease-out top-1 translate-y-1 whitespace-nowrap z-10">
-                Chatbot
-              </span>
-            </div>
-          </div>
-        </div>
-
-
-        <div
-          className={
-            "h-screen ml-[3vw] bg-gray-200 w-[12vw]  flex-col items-center p-2 transition-opacity duration-500 " +
-            (active === "inbox" ? "opacity-100" : "opacity-0 pointer-events-none")
-          }
-        >
-
-          <div className="p-1 font-bold"></div> <Sidebar isActive={active==="inbox"} /> </div>
-
-               <div className="p-1  w-[62vw]"><Chatbot isActive={active==="Chatbot"}/></div>
-      </div>
-
- 
-
-    </>
+    <div className="min-h-screen bg-white text-gray-900">
+      <nav aria-label="Prototype navigation" className="sticky top-0 z-20 flex flex-wrap gap-2 border-b bg-white px-3 py-2">
+        {([{ id: "home", label: "Home", Icon: House }, { id: "inbox", label: "Inbox", Icon: Inbox }, { id: "chatbot", label: "Chatbot", Icon: MessageCircle }] as const).map(({ id, label, Icon }) => (
+          <button key={id} type="button" aria-pressed={active === id} onClick={() => setActive(id)} className={"inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium " + (active === id ? "bg-gray-900 text-white" : "text-gray-800 hover:bg-gray-100")}>
+            <Icon size={16} aria-hidden="true" />{label}
+          </button>
+        ))}
+      </nav>
+      {active === "home" && <main className="mx-auto max-w-3xl px-5 py-12"><h1 className="text-3xl font-semibold">Help desk prototype</h1><p className="mt-3 text-gray-700">Explore the Inbox with fictional conversations, or open the separate Chatbot demo.</p></main>}
+      {active === "inbox" && <div className="flex items-start"><aside className="hidden min-h-screen w-48 shrink-0 bg-gray-100 p-3 xl:block"><Sidebar isActive /></aside><SampleInbox /></div>}
+      <div className="mx-auto w-full max-w-4xl px-4"><Chatbot isActive={active === "chatbot"} /></div>
+    </div>
   );
 }
