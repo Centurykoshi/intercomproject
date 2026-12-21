@@ -64,9 +64,8 @@ const dummySections: SidebarSection[] = [
 
 
 export default function Sidebar({ isActive }: Props) {
-  if (!isActive) return null;
-
   const [activeSection, setActiveSection] = useState<string[]>(["INBOX"]);
+  if (!isActive) return null;
 
   const toggleSection = (header: string) => {
     setActiveSection((prev) =>
