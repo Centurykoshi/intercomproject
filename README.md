@@ -1,5 +1,7 @@
 # InterComClone
 
+**[Open the live practice inbox](https://century-practice-inbox.vercel.app/)**
+
 A help-desk practice interface built as an internship prototype. The **Inbox** contains three fictional conversations for exploring the workflow without an account or API key. It is not connected to Intercom, a live inbox, or any customer.
 
 ![Local production browser screenshot with callouts for the filters, fictional conversation, saved note, and note field.](docs/images/practice-guide.png)
